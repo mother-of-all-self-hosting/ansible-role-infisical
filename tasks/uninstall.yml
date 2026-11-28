@@ -42,6 +42,7 @@
               {{ infisical_container_network }}
           register: infisical_network_deletion_result
           changed_when: infisical_container_network in infisical_network_deletion_result.stdout
+          failed_when: infisical_network_deletion_result.rc != 0 and 'not found' not in infisical_network_deletion_result.stderr
 
     - name: Ensure Infisical path does not exist
       ansible.builtin.file:
