@@ -106,7 +106,7 @@ provisioner:
         # Variables for Valkey
         valkey_uid: 1000
         valkey_gid: 1000
-        valkey_arch: amd64
+        valkey_architecture: amd64
   env:
     # Workaround for https://github.com/ansible/molecule/issues/4391
     ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..:/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:~/.ansible/roles
