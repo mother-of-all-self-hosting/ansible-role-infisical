@@ -53,6 +53,13 @@
     - infisical_environment_variables_encryption_key
     - infisical_environment_variables_auth_secret
 
+- name: Fail if Infisical architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ infisical_architecture }}`) which is not currently supported.
+      This Infisical role also does not support self-building yet, so it's not possible to make use of it.
+  when: "infisical_architecture not in ['amd64', 'arm64']"
+
 - name: Run if Traefik is enabled
   when: infisical_container_labels_traefik_enabled | bool
   block:
