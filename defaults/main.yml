@@ -15,7 +15,7 @@ infisical_identifier: infisical
 infisical_base_path: "/{{ infisical_identifier }}"
 
 # renovate: datasource=docker depName=infisical/infisical versioning=semver
-infisical_version: v0.167.26
+infisical_version: v0.167.29
 
 infisical_architecture: amd64
 
